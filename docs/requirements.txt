@@ -1,1 +1,1 @@
-sphinx-click==1.4.1
+sphinx-click==6.0.0
