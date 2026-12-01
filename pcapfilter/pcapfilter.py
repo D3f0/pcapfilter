@@ -7,7 +7,7 @@ In a OpenWRT enabled router something like this could be used:
 ssh router "tcpdump -i eth1.2 -i br-lan -s0 -w - " | pcapfilter -m mymodule.py |
 wireshark -k -i -
 """
-import imp
+import importlib
 import logging
 import os
 from pathlib import Path
@@ -95,7 +95,7 @@ def import_module_and_callback(
 def reload_module_and_callback(
     module: Any, callback_name: str = "packet_filter"
 ) -> Callable:
-    new_mod = imp.reload(module)
+    new_mod = importlib.reload(module)
     callback = _extract(module, callback_name)
     return new_mod, callback
 
