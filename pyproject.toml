@@ -6,7 +6,7 @@ authors = ["Nahuel Defossé <nahuel.defosse@gmail.com>"]
 homepage = 'https://github.com/D3f0/pcapfilter'
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.11"
 scapy = "^2.4"
 click = "^8.1"
 
