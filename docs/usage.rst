@@ -41,3 +41,17 @@ If `None` is returned, then the package is **discarded**.
 
 If the packet is returned (modified or not) it will be sent to the OUTPUT.
 
+Examples
+--------
+
+``examples/country_flags.py`` prints the country flag of the source and destination
+address of every IPv4/IPv6 packet. It uses an offline MaxMind GeoIP2/GeoLite2 Country
+database (``.mmdb``), so install ``maxminddb`` and point ``GEOIP_COUNTRY_DB`` to the
+database file::
+
+    pip install maxminddb
+    export GEOIP_COUNTRY_DB=/path/to/GeoLite2-Country.mmdb
+    tcpdump -i en0 -s0 -w - | pcapfilter -m examples/country_flags.py | wireshark -k -i -
+
+The flags are written to stderr so that the pcap stream on stdout is not corrupted.
+Packets are passed through unchanged.
