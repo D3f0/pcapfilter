@@ -84,6 +84,41 @@ Features
 * Save results to pcap files
 * Work in progress *live reload* of your filter file
 
+Examples
+--------
+
+The ``examples`` directory ships filter modules you can read, copy or use
+directly with ``-m``.
+
+Country flags
+~~~~~~~~~~~~~
+
+``examples/country_flags.py`` prints the flag of the country of both endpoints
+of every IP packet, using the unicode regional indicators::
+
+    tcpdump -i eth0 -s0 -w - | pcapfilter -m examples/country_flags.py > capture.pcapng
+
+The terminal shows the flags while ``capture.pcapng`` stays a valid capture::
+
+    🇪🇸 192.168.1.10  ->  🇺🇸 8.8.8.8
+
+The flags are written to the standard error, because the standard output
+carries the packets, so the output stays pipeable to wireshark or tshark::
+
+    tcpdump -i eth0 -s0 -w - | pcapfilter -m examples/country_flags.py | wireshark -k -i -
+
+Addresses without a country, such as the private ones, are shown with a white
+flag.  The lookup is done by ``pcapfilter.geoip``, which caches the answer of
+every address and never sends a private, loopback or multicast address to a
+remote service.  It uses the free ipwho.is service over HTTPS by default;
+a GeoLite2/GeoIP2 Country database can be used offline instead::
+
+    pip install geoip2
+    export PCAPFILTER_GEOIP2_DB=/path/to/GeoLite2-Country.mmdb
+
+Set ``PCAPFILTER_GEOIP_BACKEND=ip-api`` to batch up to 100 addresses per
+request instead (the free ip-api endpoint is plain HTTP).
+
 Credits
 -------
 
